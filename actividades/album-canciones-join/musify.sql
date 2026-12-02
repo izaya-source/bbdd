@@ -29,7 +29,7 @@ CREATE TABLE favoritesongs(
     PRIMARY KEY (client_id_fk, song_id_fk),
     -- UNIQUE ("", "") PARA CONSEGUIR QUE AMBAS SEAN UNICAS A LA VEZ PERO NO PRIMARY KEY
     CONSTRAINT "client_id_fk_constraint" FOREIGN KEY client_id_fk REFERENCES clients(id),
-    CONSTRAINT "song_id_fk_constraint" FOREIGN KEY song_id_fk REFERENCES clients(id),
+    CONSTRAINT "song_id_fk_constraint" FOREIGN KEY song_id_fk REFERENCES songs(id)
 );
 
 -- ALTER TABLE favoritesongs ADD CONSTRAINT "pk_favoritesongs" PRIMARY KEY(client_id_fk,song_id_fk); otra manera de hacer la primary key.
@@ -42,6 +42,24 @@ CREATE TABLE songplays(
     song_id_fk INTEGER,
     date TEXT
     -- PRIMARY KEY (client_id_fk,song_id_fk,date) otra manera del PRIMARY KEY
+);
+
+CREATE TABLE playlists(
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    date TEXT
+);
+
+CREATE TABLE client_playlists(
+    PRIMARY KEY (playlist_id_fk, client_id_fk),
+    CONSTRAINT "playlist_id_fk_constraint" FOREIGN KEY playlist_id_fk REFERENCES playlists(id),
+    CONSTRAINT "client_id_fk_constraint" FOREIGN KEY client_id_fk REFERENCES clients(id)
+);
+
+CREATE TABLE song_playlists(
+    PRIMARY KEY (playlist_id_fk, song_id_fk),
+    CONSTRAINT "playlist_id_fk_constraint" FOREIGN KEY playlist_id_fk REFERENCES playlists(id),
+    CONSTRAINT "song_id_fk_constraint" FOREIGN KEY song_id_fk REFERENCES songs(id)
 );
 
 INSERT INTO
@@ -89,7 +107,46 @@ VALUES
     (3, 'Dos Mil 16', 6, 208),
     (4, 'ASHE', 4, 156),
     (5, 'AMORTAL', 4, 167),
-    (6, 'NO ES MI VIDA REAL', 4, 129);
+    (6, 'NO ES MI VIDA REAL', 4, 129) (7, 'Coda Feliz', NULL, NULL);
+
+INSERT INTO
+    clients(id, name, email, hashed_password)
+VALUES
+    (
+        1,
+        'Pablo',
+        'Pablo@example.es',
+        'jfndnoerkrofgkdfnfnkdkfd'
+    );
+
+INSERT INTO
+    favoritesongs(client_id_fk, song_id_fk, date)
+VALUES
+    (1, 7, '2020-03-12');
+
+INSERT INTO
+    songplays(id, client_id_fk, song_id_fk, date)
+VALUES
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12'),
+    (1, 1, 7 '2020-03-12');
 
 -- Albumes con su artista --
 --SELECT artists.name, albums.name, albums.year FROM albums INNER JOIN artists ON albums.artists_id_fk = artists.id;--
