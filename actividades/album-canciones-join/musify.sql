@@ -19,9 +19,15 @@ CREATE TABLE clients(
     id INTEGER PRIMARY KEY,
     name TEXT,
     email TEXT,
-    hashed_password TEXT
+    hashed_password TEXT,
+    recomendation_client_id_fk INTEGER,
+    CONSTRAINT "recomendation_client_id_fk_constraint" FOREIGN KEY recomendation_client_id_fk REFERENCES clients(id) ON DELETE
+    SET
+        NULL,
+        CHECK clients(id) != recomendation_client_id_fk
 );
 
+-- ON DELETE ACTUALIZAR.
 CREATE TABLE favoritesongs(
     client_id_fk INTEGER,
     song_id_fk INTEGER,
